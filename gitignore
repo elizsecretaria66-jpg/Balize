@@ -1,9 +1,0 @@
-backend/.venv/
-**/__pycache__/
-*.pyc
-backend/.env
-frontend/node_modules/
-frontend/.next/
-frontend/.env.local
-.DS_Store
-Thumbs.db
