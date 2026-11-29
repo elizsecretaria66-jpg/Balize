@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Tema Balize — Dark Mode grafite/azul-marinho (Bento Grid)
+  ---------------------------------------------------------
+  Fundo #13151f, cartões #1c1f2e com borda sutil, destaques em degradê
+  laranja/dourado (#f59e0b → #ea580c), entradas/conciliado em verde e
+  saídas/divergências em vermelho. Fonte Inter com números tabulares.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  color-scheme: dark;
+
+  --cor-fundo: #13151f;
+  --cor-superficie: #1c1f2e;
+  --cor-texto: #e8eaf2;
+  --cor-texto-suave: #9aa1b5;
+  --cor-linha: rgba(255, 255, 255, 0.08);
+
+  --cor-acento: #f59e0b;
+  --cor-acento-suave: rgba(245, 158, 11, 0.12);
+
+  --cor-conciliado: #34d399;
+  --cor-conciliado-suave: rgba(52, 211, 153, 0.12);
+
+  --cor-sugestao: #f59e0b;
+  --cor-sugestao-suave: rgba(245, 158, 11, 0.12);
+
+  --cor-pendente: #94a3b8;
+  --cor-pendente-suave: rgba(148, 163, 184, 0.12);
+
+  --cor-erro: #f87171;
+  --cor-erro-suave: rgba(248, 113, 113, 0.12);
+
+  --fonte-ui: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --fonte-dado: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-ui);
+}
+
+/* Campos de formulário combinando com o tema (utilitários do Tailwind continuam vencendo) */
+@layer base {
+  input,
+  select,
+  textarea {
+    background-color: #151826;
+    color: var(--cor-texto);
+    border-color: var(--cor-linha);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7287;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5);
+  }
+}
+
+/* Botão principal: degradê laranja/dourado */
+.btn-grad {
+  background-image: linear-gradient(90deg, #f59e0b, #ea580c);
+  color: #13151f;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.btn-grad:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.btn-grad:disabled {
+  opacity: 0.6;
+}
+
+/* Valores: Inter com números tabulares (inclui as classes que já existiam) */
+.font-dado,
+.font-mono {
+  font-family: var(--fonte-dado);
+  font-variant-numeric: tabular-nums;
+}
